@@ -1,16 +1,42 @@
 
 import click
+import pandas as pd
 
-def read_blast():
-  pass
+def read_blast(blast_file):
+  columns = [
+    "qseqid", "sseqid", "pident", "ppos", "length",
+    "mismatch", "gapopen", "qstart", "qend",
+    "sstart", "send", "evalue", "bitscore",
+    "qlen", "slen", "qcovs", "qseq", "sseq"
+  ]
+    df = pd.read_csv(
+        blast_file,
+        sep="\t",
+        names=columns,
+        header=None
+    )
+
+    print(dataset, df.shape)
+    print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
+
+    df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
+    df["evalue"] = pd.to_numeric(df["evalue"], errors="coerce")
+  return df
   
-def read_bsh():
-  pass
+
+
+def read_bsh(bsh_file):
+  #columns=["target_name","score","evalue"]
+  file=pd.read_csv(bsh_file, 
+                  sep=";",
+                  #names=columns,
+                  header=0)
+  return file
   
 def assign(bsh, blast):
   pass
   
-def save_res(assigned_proteins):
+def save_res(assigned_proteins, out_file):
   pass
 
 @click.command()
@@ -18,8 +44,10 @@ def save_res(assigned_proteins):
 @click.option('--blast_file', default="./", help='File with count of genes.')
 @click.option('--out_file', default="./", help='Out file with normalised genes statistics.')
 def run(bsh_file, blast_file, out_file):
-  pass
-
+  blast=read_blast(blast_file)
+  bsh=read_bsh(bsh_file)
+  res=assign(bsh, blast)
+  save_res(res, out_file)
 
 if __name__=="__main__":
   run()
