@@ -1,16 +1,13 @@
 import pandas as pd
-# blastp \                                                                                                            >   -db ./databases/trembl/uniprot_trembl.fasta \
-# >   -out ./blast_results/uniprot_trembl_eval_0_01_hsp_perc_90 \
-# >   -query ./clusters_representatives_for_corr_merged_pairs.fasta \
-# >   -num_threads 10 \
-# >   -outfmt "6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qcovs qseq sseq" \
-# >   -evalue 0.01 \
-# >   -qcov_hsp_perc 90
+# blastp -db ./databases/uniprot/trembl_sp  -out ./blast_results/uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins -query ../my.proteins.faa  -num_threads 10 \
+# -outfmt "6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qcovs qseq sseq" \
+# -evalue 0.01 \
+# -qcov_hsp_perc 90
 
 # blastp \
 # >   -db ./databases/hmmer_bsh.fa \
 # >   -out ./blast_results/hmmer_bsh_eval_0_01_hsp_perc_90 \
-# >   -query ./clusters_representatives_for_corr_merged_pairs.fasta \
+# >   -query ../my.proteins.faa \
 # >   -num_threads 10 \
 # >   -outfmt "6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitsco
 # re qlen slen qcovs qseq sseq" \
@@ -20,7 +17,7 @@ import pandas as pd
 # blastp \
 # >   -db ./databases/hmmer_pav.fa \
 # >   -out ./blast_results/hmmer_pav_eval_0_01_hsp_perc_90 \
-# >   -query ./clusters_representatives_for_corr_merged_pairs.fasta \
+# >   -query ../my.proteins.faa \
 # >   -num_threads 10 \
 # >   -outfmt "6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitsco
 # re qlen slen qcovs qseq sseq" \
