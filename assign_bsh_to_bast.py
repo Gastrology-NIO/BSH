@@ -9,18 +9,20 @@ def read_blast(blast_file):
     "sstart", "send", "evalue", "bitscore",
     "qlen", "slen", "qcovs", "qseq", "sseq"
   ]
-    df = pd.read_csv(
+  df = pd.read_csv(
         blast_file,
         sep="\t",
         names=columns,
         header=None
     )
 
-    print(dataset, df.shape)
-    print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
+  print(dataset, df.shape)
+  print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
 
-    df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
-    df["evalue"] = pd.to_numeric(df["evalue"], errors="coerce")
+  df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
+  df["evalue"] = pd.to_numeric(df["evalue"], errors="coerce")
+  # change format tr|A0A8G2BZA1|A0A8G2BZA1_9BACT to A0A8G2BZA1 in column sseqid
+  df['sseqid'] = df['sseqid'].str.split('|').str[1]
   return df
   
 
