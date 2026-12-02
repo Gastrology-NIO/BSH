@@ -36,10 +36,11 @@ def read_bsh(bsh_file):
   return file
   
 def assign(bsh, blast):
-  pass
+  blast['is_bsh'] = blast['sseqid'].isin(bsh['target_name'])
+  return blast
   
 def save_res(assigned_proteins, out_file):
-  pass
+  assigned_proteins.to_csv(out_file, index=False)
 
 @click.command()
 @click.option('--bsh_file', default="./", help='File with count of genes.')
