@@ -18,10 +18,17 @@ def save_file(out_file):
 def run():
   location=(10,100)
   default_positions=important_positions={
-        2: "C",
-        18: "R",
-        21: "D",
-        (81, 82): "N", # często F, Y lub W
-        175: "N",
-        228: "R",
+        2:("C", "S"),
+        18: "R", #? konserwownae
+        19: "D",
+        24: ("Y", "F"), 
+        65: ("F", "A")
+        79: "N",
+        171: "N",
+        224: "R",
+        257: "Q"
+        
     }
+# source: https://www.nature.com/articles/s41598-019-48850-6
+# Rozpoznawanie i wiązanie GDCA: Tyr24/Phe, Phe65/Ala, Gln257 oraz pozostałe reszty tworzące kieszeń wiążącą.
+# Kataliza: Cys2/Ser2, Asn79 i Asn171.
