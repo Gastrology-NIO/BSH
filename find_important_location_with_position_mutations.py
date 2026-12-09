@@ -29,6 +29,7 @@ def run():
         257: "Q"
         
     }
+  #  Loop 1 (residues: 21–26), Loop 2 (residues: 56–63), Loop 3 (residues:127–138) and Loop 4 (residues: 257–268), 
 # source: https://www.nature.com/articles/s41598-019-48850-6
 # Rozpoznawanie i wiązanie GDCA: Tyr24/Phe, Phe65/Ala, Gln257 oraz pozostałe reszty tworzące kieszeń wiążącą.
 # Kataliza: Cys2/Ser2, Asn79 i Asn171.
