@@ -4,10 +4,20 @@ import pandas as pd
 # -evalue 0.01 \
 # -qcov_hsp_perc 90
 
+
+#./diamond makeblastdb 
+
 # ./diamond blastp --fast --db ./databases/uniprot/proteins_uniprot  --out ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins --query ../my.proteins.faa \
 # --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
 
+# ./diamond blastp --fast --db ./databases/diamond_hmmer_bsh  --out ./blast_results/diamond_hmmer_bsh_eval_0_01_hsp_perc_90 --query ../my.proteins.faa \
+# --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
 
+# ./diamond blastp --fast --db ./databases/diamond_hmmer_pav  --out ./blast_results/diamond_hmmer_pav_eval_0_01_hsp_perc_90 --query ../my.proteins.faa \
+# --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
+
+
+ 
 # blastp \
 # >   -db ./databases/hmmer_bsh.fa \
 # >   -out ./blast_results/hmmer_bsh_eval_0_01_hsp_perc_90 \
