@@ -4,8 +4,8 @@ import pandas as pd
 # -evalue 0.01 \
 # -qcov_hsp_perc 90
 
-# ./diamond blastp -db ./databases/uniprot/proteins_uniprot  -out ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins -query ../my.proteins.faa  -num_threads 10 \
-# -outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qcovs qseq sseq qcovhsp
+# ./diamond blastp --fast --db ./databases/uniprot/proteins_uniprot  --out ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins --query ../my.proteins.faa \
+# --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
 
 
 # blastp \
