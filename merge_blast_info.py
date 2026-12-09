@@ -6,13 +6,15 @@ import pandas as pd
 
 
 #./diamond makeblastdb 
-
+# ../../diamond makedb --db proteins_uniprot --in uniprot_trembl.fasta
 # ./diamond blastp --fast --db ./databases/uniprot/proteins_uniprot  --out ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins --query ../my.proteins.faa \
 # --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
 
+#../diamond makedb --db diamond_hmmer_pav --in hmmer_pav.fa
 # ./diamond blastp --fast --db ./databases/diamond_hmmer_bsh  --out ./blast_results/diamond_hmmer_bsh_eval_0_01_hsp_perc_90 --query ../my.proteins.faa \
 # --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
 
+#../diamond makedb --db diamond_hmmer_bsh --in hmmer_bsh.fa
 # ./diamond blastp --fast --db ./databases/diamond_hmmer_pav  --out ./blast_results/diamond_hmmer_pav_eval_0_01_hsp_perc_90 --query ../my.proteins.faa \
 # --outfmt 6 qseqid sseqid pident ppos length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qseq sseq qcovhsp
 
