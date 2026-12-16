@@ -17,9 +17,9 @@ def parse_tblout(file_path):
 # Pliki wyników
 def compare_families(fam1, fam2):
   result={}
-  family_no=None
+  family_no=0
   for target1, info1 in fam1.items():
-    family_no=None
+    family_no=0
     if target1 in fam2:
       info2=fam2[target1]
       print(f"Family1: score={info1['score']}, evalue={info1['evalue']}")
