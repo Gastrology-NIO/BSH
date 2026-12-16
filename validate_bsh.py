@@ -42,7 +42,7 @@ def compare_families(fam1, fam2):
 
 
 def write_bsh_family(proteins_family_bsh, out_file):
-  with open(open_file, "w") as f:
+  with open(out_file, "w") as f:
     f.write("target_name;score;evalue\n")
     for target_name, target_stats in proteins_family_bsh.items():
       f.write("{target_name}; {target_stats['score']}; {target_stats['evalue']}\n")
