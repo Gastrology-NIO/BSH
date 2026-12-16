@@ -45,7 +45,7 @@ def write_bsh_family(proteins_family_bsh, out_file):
   with open(out_file, "w") as f:
     f.write("target_name;score;evalue\n")
     for target_name, target_stats in proteins_family_bsh.items():
-      f.write("{target_name}; {target_stats['score']}; {target_stats['evalue']}\n")
+      f.write(f"{target_name}; {target_stats['score']}; {target_stats['evalue']}\n")
 
 @click.command()
 @click.option('--pav_file', default="./", help='File with count of genes.')
