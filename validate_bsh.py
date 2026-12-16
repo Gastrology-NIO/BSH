@@ -31,7 +31,7 @@ def compare_families(fam1, fam2):
       elif delta < -5:
           print("Protein belongs to Family 2")
       else:
-          print("Scores are close — manual inspection needed", targe1)
+          print("Scores are close — manual inspection needed", info1, info2, delta)
           family_no=input()
       if int(family_no)==1:
         result[target1] = info1
