@@ -1,3 +1,6 @@
+import click
+import pandas as pd
+
 def align_new_file(fasta_file, mafft_file):
   command = f"mafft --auto {fasta_file} > {mafft_file}"
   os.system(command)
@@ -6,14 +9,37 @@ def read_mafft(mafft_file):
   pass
 
 def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
+  # wybrać tylko te blast co najwyższy pident
+  # przypisać sekwencje z shotgun_file
+  # zapisać do save_file, ale jako "a", bo juz jest w nim referencyjna sekwencja
   pass
   
 def check_mutations(mafft_result, positions, tolerance=0.9):
   pass
   
 def read_blast_proteins(blast_result):
-  pass
+  columns = [
+    "qseqid", "sseqid", "pident", "ppos", "length",
+    "mismatch", "gapopen", "qstart", "qend",
+    "sstart", "send", "evalue", "bitscore",
+    "qlen", "slen", "qcovs", "qseq", "sseq"
+  ]
+  df = pd.read_csv(
+        blast_file,
+        sep="\t",
+        names=columns,
+        header=None
+    )
 
+  print(dataset, df.shape)
+  print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
+
+  df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
+  df["evalue"] = pd.to_numeric(df["evalue"], errors="coerce")
+  # change format tr|A0A8G2BZA1|A0A8G2BZA1_9BACT to A0A8G2BZA1 in column sseqid
+  df['sseqid'] = df['sseqid'].str.split('|').str[1]
+  return df
+  
 def save_file(validated_proteins, out_file):
   pass
 
@@ -43,9 +69,12 @@ YPLYFDAINEDGLGMAGLNFPGNAYYSDALENDKDNITPFEFIPWILGQCSDVNEARNLV
 EKINLINLSFSEQLPLAGLHWLIADREKSIVVEVTKSGVHIYDNPIGILTNNPEFNYQMY
 NLNKYRNLSISTPQNTFSDSVDLKVDGTGFGGIGLPGDVSPESRFVRATFSKLNSSKGMT
 VEEDITQFFHILGTVEQIKGVNKTESGKEEYTVYSNCYDLDNKTLYYTTYENRQIVAVTL
-NKDKDGNRLVTYPFERKQIINKLN'''
+NKDKDGNRLVTYPFERKQIINKLN
+'''
+  with open(reference_sequence, "w") as f:
+    f.write(reference_sequence)
   blast_results=read_blast_proteins(blast_result)
-  prepare_shotgun_fasta(shotgun_file, blast_results, tmp_fasta_file_mafft)
+  prepare_shotgun_fasta(shotgun_file, blast_results, reference_sequence)
   align_new_file(tmp_fasta_file_mafft, mafft_file)
   mafft_res=read_mafft(mafft_file)
   validated_proteins=check_mutations(mafft_res, positions, float(tolerance))
