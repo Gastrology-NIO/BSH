@@ -3,6 +3,11 @@ import click
 import pandas as pd
 
 #replaced with grep regexp (large file)
+tail -n +2 validated_bsh.csv | cut -d';' -f1 | awk -F'|' '{print "|" $2 "|"}' > validated_bsh_ids.txt
+grep -Ff <(tail -n +2 tabela1.txt | cut -d';' -f1 | awk -F'|' '{print $2}') tabela2.txt
+
+grep -Ff validated_bsh_ids.txt ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins
+
 grep -Ff <(tail -n +2 ./validated_bsh.csv | cut -d';' -f1 | awk -F'|' '{print $2}') ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins
 grep -E "$(tail -n +2 ./validated_bsh.csv | cut -d';' -f1 | awk -F'|' '{print "\\|" $2 "\\|"}' | paste -sd'|' -)" ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins
 
