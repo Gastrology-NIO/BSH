@@ -66,9 +66,17 @@ hmmsearch \
     -E 0.01 \
     --tblout bsh_hmmsearch.tsv \
     bsh_family.hmm \
-    ./databases/trembl/uniprot_trembl.fasta \
+    ./databases/uniprot/uniprot_trembl.fasta \
     > bsh_hmmsearch.log
 
+
+hmmsearch \
+    --cpu 10 \
+    -E 0.01 \
+    --tblout pav_hmmsearch.tsv \
+    pav_family.hmm \
+    ./databases/uniprot/uniprot_trembl.fasta \
+    > pav_hmmsearch.log
 
 files = {
     "PAV": "./blast_results/hmmer_pav_eval_0_01_hsp_perc_90",
