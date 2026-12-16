@@ -2,6 +2,22 @@
 import click
 import pandas as pd
 
+#replaced with grep regexp (large file)
+grep -Ff <(tail -n +2 ./validated_bsh.csv | cut -d';' -f1 | awk -F'|' '{print $2}') ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins
+grep -E "$(tail -n +2 ./validated_bsh.csv | cut -d';' -f1 | awk -F'|' '{print "\\|" $2 "\\|"}' | paste -sd'|' -)" ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins
+
+awk -F'[;|]' '
+NR==FNR {
+    if (FNR>1) ids[$2]=1
+    next
+}
+{
+    split($2, a, "|")
+    if (a[2] in ids) print
+}
+' ./validated_bsh.csv ./blast_results/diamond_uniprot_trembl_eval_0_01_hsp_perc_90_all_proteins
+
+
 def read_blast(blast_file):
   columns = [
     "qseqid", "sseqid", "pident", "ppos", "length",
@@ -9,21 +25,29 @@ def read_blast(blast_file):
     "sstart", "send", "evalue", "bitscore",
     "qlen", "slen", "qcovs", "qseq", "sseq"
   ]
-  df = pd.read_csv(
-        blast_file,
-        sep="\t",
-        names=columns,
-        header=None
-    )
+  sep="\t"
+  with open(blast_file) as f:
+    for line in f:
+      if line.strip()=="\t".join(columns):
+        pass
+      else:
+        l=line.split("\t")
+        yield {"protein_name":l[1].split("|")[1]}, line
+  # df = pd.read_csv(
+  #       blast_file,
+  #       sep="\t",
+  #       names=columns,
+  #       header=None
+  #   )
 
-  print(dataset, df.shape)
-  print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
+  # print(dataset, df.shape)
+  # print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
 
-  df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
-  df["evalue"] = pd.to_numeric(df["evalue"], errors="coerce")
-  # change format tr|A0A8G2BZA1|A0A8G2BZA1_9BACT to A0A8G2BZA1 in column sseqid
-  df['sseqid'] = df['sseqid'].str.split('|').str[1]
-  return df
+  # df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
+  # df["evalue"] = pd.to_numeric(df["evalue"], errors="coerce")
+  # # change format tr|A0A8G2BZA1|A0A8G2BZA1_9BACT to A0A8G2BZA1 in column sseqid
+  # df['sseqid'] = df['sseqid'].str.split('|').str[1]
+  # return df
   
 
 
@@ -38,8 +62,10 @@ def read_bsh(bsh_file):
   return file
   
 def assign(bsh, blast):
-  blast['is_bsh'] = blast['sseqid'].isin(bsh['target_name'])
-  return blast
+  result=set()
+  for blast_info, blast_line in blast:
+    result.add(blast_line)
+  return blast_line
   
 def save_res(assigned_proteins, out_file):
   assigned_proteins.to_csv(out_file, index=False)
