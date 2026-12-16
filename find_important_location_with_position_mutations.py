@@ -35,7 +35,7 @@ def run(blast_result, all_proteins,output_file, tolerance=0.9, mafft_file="./maf
         171: "N",
         224: "R",
         257: "Q", 
-        270: ("Q", "A")
+        270: ("Q", "A") #https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-019-48850-6/MediaObjects/41598_2019_48850_MOESM1_ESM.pdf -> count true positions
     } #https://www.nature.com/articles/s41598-019-48850-6/tables/2 
   reference_sequence = '''>tr|J7H3P9|J7H3P9_9LACO choloylglycine hydrolase OS=Ligilactobacillus salivarius OX=1624 PE=1 SV=1
 MCTAITLNGNSNYFGRNLDLDFSYGEEVIITPAEYEFKFRKEKAIKNHKSLIGVGIVAND
