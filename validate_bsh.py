@@ -12,7 +12,7 @@ def parse_tblout(file_path):
           evalue = float(parts[4])
           score = float(parts[5])
           result[target_name] = {"evalue":evalue, "score":score}
-    return result
+  return result
 
 # Pliki wyników
 def compare_families(fam1, fam2):
