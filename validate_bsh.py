@@ -1,16 +1,17 @@
 import click
 
+# python3 ./validate_bsh.py --pav_file ./blast_results/hmmer_pav_eval_0_01_hsp_perc_90  --bsh_file ./blast_results/hmmer_bsh_eval_0_01_hsp_perc_90 --out_file ./validated_bsh.csv
 def parse_tblout(file_path):
   result={}
-    with open(file_path) as f:
-        for line in f:
-            if line.startswith("#"):
-                continue
-            parts = line.strip().split()
-            target_name = parts[0]
-            evalue = float(parts[4])
-            score = float(parts[5])
-            result[target_name] = {"evalue":evalue, "score":score}
+  with open(file_path) as f:
+      for line in f:
+          if line.startswith("#"):
+              continue
+          parts = line.strip().split()
+          target_name = parts[0]
+          evalue = float(parts[4])
+          score = float(parts[5])
+          result[target_name] = {"evalue":evalue, "score":score}
     return result
 
 # Pliki wyników
