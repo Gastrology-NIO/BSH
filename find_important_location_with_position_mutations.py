@@ -5,31 +5,56 @@ def align_new_file(fasta_file, mafft_file):
 def read_mafft(mafft_file):
   pass
 
-def check_if_active_center(location):
+def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
+  pass
+  
+def check_mutations(mafft_result, positions, tolerance=0.9):
+  pass
+  
+def read_blast_proteins(blast_result):
   pass
 
-def check_mutations():
+def save_file(validated_proteins, out_file):
   pass
 
-def save_file(out_file):
-  pass
+@click.command()
+@click.option('--blast_result', default="./", help='File with count of genes.')
+@click.option('--all_proteins', default="./", help='File with count of genes.')
+@click.option('--output_file', default="./output_file_validated_bsh.csv", help='File with count of genes.')
+@click.option('--tolerance', default=0.9, help='File with count of genes.')
+@click.option('--mafft_file', default="./mafft_file.fa", help='File with count of genes.')
+@click.option('--tmp_fasta_file_mafft', default="./tmp_fasta_file_mafft.fa", help='File with count of genes.')
 
-
-def run():
-  location=(10,100)
-  default_positions=important_positions={
+def run(blast_result, all_proteins,output_file, tolerance=0.9, mafft_file="./mafft_file.fa", tmp_fasta_file_mafft="./tmp_fasta_file_mafft.fa"):
+  default_positions={
         2:("C", "S"),
-        18: "R", #? konserwownae
         19: "D",
         24: ("Y", "F"), 
         65: ("F", "A")
         79: "N",
         171: "N",
         224: "R",
-        257: "Q"
-        
-    }
+        257: "Q", 
+        270: ("Q", "A")
+    } #https://www.nature.com/articles/s41598-019-48850-6/tables/2 
+  reference_sequence = '''>tr|J7H3P9|J7H3P9_9LACO choloylglycine hydrolase OS=Ligilactobacillus salivarius OX=1624 PE=1 SV=1
+MCTAITLNGNSNYFGRNLDLDFSYGEEVIITPAEYEFKFRKEKAIKNHKSLIGVGIVAND
+YPLYFDAINEDGLGMAGLNFPGNAYYSDALENDKDNITPFEFIPWILGQCSDVNEARNLV
+EKINLINLSFSEQLPLAGLHWLIADREKSIVVEVTKSGVHIYDNPIGILTNNPEFNYQMY
+NLNKYRNLSISTPQNTFSDSVDLKVDGTGFGGIGLPGDVSPESRFVRATFSKLNSSKGMT
+VEEDITQFFHILGTVEQIKGVNKTESGKEEYTVYSNCYDLDNKTLYYTTYENRQIVAVTL
+NKDKDGNRLVTYPFERKQIINKLN'''
+  blast_results=read_blast_proteins(blast_result)
+  prepare_shotgun_fasta(shotgun_file, blast_results, tmp_fasta_file_mafft)
+  align_new_file(tmp_fasta_file_mafft, mafft_file)
+  mafft_res=read_mafft(mafft_file)
+  validated_proteins=check_mutations(mafft_res, positions, float(tolerance))
+  save_file(validated_proteins, output_file)
+  
   #  Loop 1 (residues: 21–26), Loop 2 (residues: 56–63), Loop 3 (residues:127–138) and Loop 4 (residues: 257–268), 
 # source: https://www.nature.com/articles/s41598-019-48850-6
 # Rozpoznawanie i wiązanie GDCA: Tyr24/Phe, Phe65/Ala, Gln257 oraz pozostałe reszty tworzące kieszeń wiążącą.
 # Kataliza: Cys2/Ser2, Asn79 i Asn171.
+
+if __name__=="__main__":
+  run()
