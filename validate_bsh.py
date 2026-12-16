@@ -24,7 +24,7 @@ def compare_families(fam1, fam2):
       info2=fam2[target1]
       print(f"Family1: score={info1['score']}, evalue={info1['evalue']}")
       print(f"Family2: score={info2['score']}, evalue={info2['evalue']}")
-      delta = info1['score'][2] - info2['score'][2]
+      delta = info1['score'] - info2['score']
       if delta > 5:
           print("Protein belongs to Family 1")
           family_no=1    
