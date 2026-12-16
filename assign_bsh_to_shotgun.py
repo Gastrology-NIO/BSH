@@ -28,11 +28,13 @@ def read_blast(blast_file):
 
 
 def read_bsh(bsh_file):
-  #columns=["target_name","score","evalue"]
+  columns=["target_name","score","evalue"]
   file=pd.read_csv(bsh_file, 
                   sep=";",
-                  #names=columns,
-                  header=0)
+                  names=columns,
+                  header=None)
+  file['target_name'] = file['target_name'].str.split('|').str[1]
+
   return file
   
 def assign(bsh, blast):
