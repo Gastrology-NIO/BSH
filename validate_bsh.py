@@ -51,7 +51,7 @@ def write_bsh_family(proteins_family_bsh, out_file):
 @click.option('--pav_file', default="./", help='File with count of genes.')
 @click.option('--bsh_file', default="./", help='File with count of genes.')
 @click.option('--out_file', default="./", help='Out file with normalised genes statistics.')
-def run(pav_file, bsh_file, out_file)
+def run(pav_file, bsh_file, out_file):
   fam1 = parse_tblout(pav_file)
   fam2 = parse_tblout(bsh_file)
   proteins_family_bsh=compare_families(fam1, fam2)
