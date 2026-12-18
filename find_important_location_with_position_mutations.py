@@ -4,6 +4,7 @@ import os
 
 def align_new_file(fasta_file, mafft_file):
   command = f"mafft --auto {fasta_file} > {mafft_file}"
+  print(command)
   os.system(command)
   
 def read_mafft(mafft_file):
@@ -99,7 +100,7 @@ NKDKDGNRLVTYPFERKQIINKLN
   prepare_shotgun_fasta(all_proteins, blast_results, tmp_fasta_file_mafft)
   align_new_file(tmp_fasta_file_mafft, mafft_file)
   mafft_res=read_mafft(mafft_file)
-  validated_proteins=check_mutations(mafft_res, positions, float(tolerance))
+  validated_proteins=check_mutations(mafft_res, default_positions, float(tolerance))
   save_file(validated_proteins, output_file)
   
   #  Loop 1 (residues: 21–26), Loop 2 (residues: 56–63), Loop 3 (residues:127–138) and Loop 4 (residues: 257–268), 
