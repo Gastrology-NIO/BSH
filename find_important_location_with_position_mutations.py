@@ -46,7 +46,7 @@ def read_blast_proteins(blast_result):
     "qlen", "slen", "qcovs", "qseq", "sseq"
   ]
   df = pd.read_csv(
-        blast_file,
+        blast_result,
         sep="\t",
         names=columns,
         header=None
