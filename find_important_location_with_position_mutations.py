@@ -52,7 +52,7 @@ def read_blast_proteins(blast_result):
         header=None
     )
 
-  print(dataset, df.shape)
+  print(df.shape)
   print(df[["qseqid", "sseqid", "evalue", "bitscore"]].head())
 
   df["bitscore"] = pd.to_numeric(df["bitscore"], errors="coerce")
