@@ -20,7 +20,7 @@ def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
     for line in f:
       if line.startswith(">"):
         if seq is not None:
-          id=header.strip().replace(">", "")
+          id=header.strip().replace(">", "").split()[0]
           if (df["qseqid"] == id).any():
             result[header]=seq
         header=line
