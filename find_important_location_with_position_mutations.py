@@ -92,7 +92,7 @@ NLNKYRNLSISTPQNTFSDSVDLKVDGTGFGGIGLPGDVSPESRFVRATFSKLNSSKGMT
 VEEDITQFFHILGTVEQIKGVNKTESGKEEYTVYSNCYDLDNKTLYYTTYENRQIVAVTL
 NKDKDGNRLVTYPFERKQIINKLN
 '''
-  with open(reference_sequence, "w") as f:
+  with open(tmp_fasta_file_mafft, "w") as f:
     f.write(reference_sequence)
   blast_results=read_blast_proteins(blast_result)
   prepare_shotgun_fasta(shotgun_file, blast_results, reference_sequence)
