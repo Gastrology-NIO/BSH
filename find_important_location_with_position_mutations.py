@@ -23,7 +23,7 @@ def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
         if seq is not None:
           id=header.strip().replace(">", "").split()[0]
           if id in df:
-            result[header.strip()+df[id]+"\n"]=seq
+            result[header.strip()+" "+df[id]+"\n"]=seq
         header=line 
         seq=""
       else:
@@ -31,7 +31,7 @@ def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
     if seq is not None:
       id=header.strip().replace(">", "").split()[0]
       if id in df:
-        result[header.strip()+df[id]+"\n"]=seq
+        result[header.strip()+" "+df[id]+"\n"]=seq
   # zapisać do save_file, ale jako "a", bo juz jest w nim referencyjna sekwencja
   with open(save_file, "a") as f:
     for header, sequence in result.items():
