@@ -1,5 +1,6 @@
 import click
 import pandas as pd
+import os
 
 def align_new_file(fasta_file, mafft_file):
   command = f"mafft --auto {fasta_file} > {mafft_file}"
