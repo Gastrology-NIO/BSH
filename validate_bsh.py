@@ -1,5 +1,5 @@
 import click
-
+#  sth wrong, penicilin in file, not bsh - test it
 # python3 ./validate_bsh.py --pav_file ./blast_results/hmmer_pav_eval_0_01_hsp_perc_90  --bsh_file ./blast_results/hmmer_bsh_eval_0_01_hsp_perc_90 --out_file ./validated_bsh.csv
 def parse_tblout(file_path):
   result={}
@@ -27,9 +27,10 @@ def compare_families(fam1, fam2):
       delta = info1['score'] - info2['score']
       if delta > 5:
           print("Protein belongs to Family 1")
-          family_no=1    
       elif delta < -5:
           print("Protein belongs to Family 2")
+          family_no=1    
+
       else:
           print("Scores are close — manual inspection needed",target1, info1, info2, delta)
           family_no=input()
