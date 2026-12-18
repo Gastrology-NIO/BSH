@@ -10,9 +10,30 @@ def read_mafft(mafft_file):
 
 def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
   # wybrać tylko te blast co najwyższy pident
+  df = df.loc[df.groupby("qseqid")["pident"].idxmax()].reset_index(drop=True)
   # przypisać sekwencje z shotgun_file
+  result={}
+  with open(shotgun_file) as f:
+    seq=None
+    for line in f:
+      if line.startswith(">"):
+        if seq is not None:
+          id=header.strip().replace(">", "")
+          if (df["qseqid"] == id).any():
+            result[header]=seq
+        header=line
+        seq=""
+      else:
+        seq+=line
+    if seq is not None:
+      id=header.strip().replace(">", "")
+      if (df["qseqid"] == id).any():
+        result[header]=seq
   # zapisać do save_file, ale jako "a", bo juz jest w nim referencyjna sekwencja
-  pass
+  with open(save_file, "a") as f:
+    for header, sequence in result.items():
+      f.write(header)
+      f.write(sequence)
   
 def check_mutations(mafft_result, positions, tolerance=0.9):
   pass
@@ -63,7 +84,7 @@ def run(blast_result, all_proteins,output_file, tolerance=0.9, mafft_file="./maf
         257: "Q", 
         270: ("Q", "A") #https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-019-48850-6/MediaObjects/41598_2019_48850_MOESM1_ESM.pdf -> count true positions
     } #https://www.nature.com/articles/s41598-019-48850-6/tables/2 
-  reference_sequence = '''>tr|J7H3P9|J7H3P9_9LACO choloylglycine hydrolase OS=Ligilactobacillus salivarius OX=1624 PE=1 SV=1
+  reference_sequence = '''>J7H3P9
 MCTAITLNGNSNYFGRNLDLDFSYGEEVIITPAEYEFKFRKEKAIKNHKSLIGVGIVAND
 YPLYFDAINEDGLGMAGLNFPGNAYYSDALENDKDNITPFEFIPWILGQCSDVNEARNLV
 EKINLINLSFSEQLPLAGLHWLIADREKSIVVEVTKSGVHIYDNPIGILTNNPEFNYQMY
