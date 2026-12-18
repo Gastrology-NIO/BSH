@@ -95,7 +95,7 @@ NKDKDGNRLVTYPFERKQIINKLN
   with open(tmp_fasta_file_mafft, "w") as f:
     f.write(reference_sequence)
   blast_results=read_blast_proteins(blast_result)
-  prepare_shotgun_fasta(shotgun_file, blast_results, reference_sequence)
+  prepare_shotgun_fasta(all_proteins, blast_results, reference_sequence)
   align_new_file(tmp_fasta_file_mafft, mafft_file)
   mafft_res=read_mafft(mafft_file)
   validated_proteins=check_mutations(mafft_res, positions, float(tolerance))
