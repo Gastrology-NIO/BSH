@@ -12,7 +12,8 @@ def read_mafft(mafft_file):
 
 def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
   # wybrać tylko te blast co najwyższy pident
-  df = blast_results.loc[blast_results.groupby("qseqid")["pident"].idxmax()].reset_index(drop=True)
+  # df = blast_results.loc[blast_results.groupby("qseqid")["pident"].idxmax()].reset_index(drop=True)
+  df = blast_results.groupby("qseqid")["sseqid"].apply(",".join).to_dict()
   # przypisać sekwencje z shotgun_file
   result={}
   with open(shotgun_file) as f:
@@ -22,8 +23,8 @@ def prepare_shotgun_fasta(shotgun_file, blast_results, save_file):
         if seq is not None:
           id=header.strip().replace(">", "").split()[0]
           if (df["qseqid"] == id).any():
-            result[header]=seq
-        header=line
+            result[header+df[id]]=seq
+        header=line 
         seq=""
       else:
         seq+=line
