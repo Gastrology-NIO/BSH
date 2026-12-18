@@ -77,7 +77,7 @@ def run(blast_result, all_proteins,output_file, tolerance=0.9, mafft_file="./maf
         2:("C", "S"),
         19: "D",
         24: ("Y", "F"), 
-        65: ("F", "A")
+        65: ("F", "A"),
         79: "N",
         171: "N",
         224: "R",
@@ -108,3 +108,6 @@ NKDKDGNRLVTYPFERKQIINKLN
 
 if __name__=="__main__":
   run()
+
+
+# python3 ./find_important_location_with_position_mutations.py --blast_result ./bsh_diamond_blast.txt --all_proteins ../my.proteins.faa 
